@@ -120,8 +120,8 @@ WHERE t.data_treningu < '2026-12-05';
 
 -- Nieobecnosci zgloszone 
 INSERT INTO Obecnosc (id_treningu, id_zawodnika, status_obecnosci, uwagi_rodzica, data_zgloszenia) VALUES
-  (4, 3, 'USPRAWIEDLIWIONY', 'Wizyta u lekarza', '2026-12-04 18:30:00'),
-  (8, 6, 'USPRAWIEDLIWIONY', 'Wyjazd rodzinny',  '2026-12-04 20:10:00');
+  (4, 3, 'USPRAWIEDLIWIONY', 'Wizyta u lekarza', NOW()),
+  (8, 6, 'USPRAWIEDLIWIONY', 'Wyjazd rodzinny', NOW());
 
 
 -- Skladki
@@ -149,10 +149,10 @@ FROM Zawodnik z JOIN Grupa g ON g.id_grupy = z.id_grupy;
 -- Kontrola
 SELECT 'Rola' AS tabela, COUNT(*) AS wierszy FROM Rola
 UNION ALL SELECT 'Uzytkownik', COUNT(*) FROM Uzytkownik
-UNION ALL SELECT 'Rodzic',     COUNT(*) FROM Rodzic
-UNION ALL SELECT 'Trener',     COUNT(*) FROM Trener
-UNION ALL SELECT 'Grupa',      COUNT(*) FROM Grupa
-UNION ALL SELECT 'Zawodnik',   COUNT(*) FROM Zawodnik
-UNION ALL SELECT 'Trening',    COUNT(*) FROM Trening
-UNION ALL SELECT 'Obecnosc',   COUNT(*) FROM Obecnosc
-UNION ALL SELECT 'Skladka',    COUNT(*) FROM Skladka;
+UNION ALL SELECT 'Rodzic', COUNT(*) FROM Rodzic
+UNION ALL SELECT 'Trener', COUNT(*) FROM Trener
+UNION ALL SELECT 'Grupa', COUNT(*) FROM Grupa
+UNION ALL SELECT 'Zawodnik', COUNT(*) FROM Zawodnik
+UNION ALL SELECT 'Trening', COUNT(*) FROM Trening
+UNION ALL SELECT 'Obecnosc', COUNT(*) FROM Obecnosc
+UNION ALL SELECT 'Skladka', COUNT(*) FROM Skladka;
